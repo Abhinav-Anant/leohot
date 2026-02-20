@@ -1,0 +1,81 @@
+// Prisma schema for MikroTik Hotspot Service
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model users {
+  id           String    @id @default(uuid())
+  name         String
+  mobile       String    @unique
+  created_at   DateTime  @default(now())
+  last_login_at DateTime?
+  sessions     sessions[]
+  nat_logs     nat_logs[]
+  
+  @@index([mobile])
+}
+
+model otp_verifications {
+  id         String   @id @default(uuid())
+  mobile     String
+  otp        String
+  expires_at DateTime
+  verified   Boolean  @default(false)
+  created_at DateTime @default(now())
+  
+  @@index([mobile, created_at])
+  @@index([expires_at])
+}
+
+model sessions {
+  id          String    @id @default(uuid())
+  user_id     String
+  mac_address String?
+  ip_address  String?
+  start_time  DateTime  @default(now())
+  end_time    DateTime?
+  bytes_in    BigInt    @default(0)
+  bytes_out   BigInt    @default(0)
+  user        users     @relation(fields: [user_id], references: [id], onDelete: Cascade)
+  nat_logs    nat_logs[]
+  
+  @@index([user_id])
+  @@index([start_time])
+  @@index([mac_address])
+}
+
+model nat_logs {
+  id          String   @id @default(uuid())
+  user_id     String?
+  session_id  String?
+  timestamp   DateTime @default(now())
+  source_ip   String?
+  dest_ip     String?
+  source_port Int?
+  dest_port   Int?
+  protocol    String?
+  action      String?
+  bytes       BigInt?  @default(0)
+  user        users?   @relation(fields: [user_id], references: [id], onDelete: SetNull)
+  session     sessions? @relation(fields: [session_id], references: [id], onDelete: SetNull)
+  
+  @@index([user_id])
+  @@index([session_id])
+  @@index([timestamp])
+}
+
+model rate_limits {
+  id         String   @id @default(uuid())
+  mobile     String
+  attempts   Int      @default(1)
+  window_start DateTime @default(now())
+  
+  @@unique([mobile])
+  @@index([window_start])
+}

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Verify OTP - WiFi Access</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <div class="container">
+    <div class="logo">
+      <h1>🔐 Verify OTP</h1>
+      <p>Enter the 6-digit code sent to <strong id="mobile-display"></strong></p>
+    </div>
+
+    <div id="error-message" class="alert alert-error" style="display: none;"></div>
+    <div id="success-message" class="alert alert-success" style="display: none;"></div>
+
+    <form id="verify-form">
+      <div class="otp-inputs">
+        <input type="text" class="otp-input" maxlength="1" data-index="0" autofocus>
+        <input type="text" class="otp-input" maxlength="1" data-index="1">
+        <input type="text" class="otp-input" maxlength="1" data-index="2">
+        <input type="text" class="otp-input" maxlength="1" data-index="3">
+        <input type="text" class="otp-input" maxlength="1" data-index="4">
+        <input type="text" class="otp-input" maxlength="1" data-index="5">
+      </div>
+
+      <div class="timer" id="timer">
+        Time remaining: <strong id="time-left">5:00</strong>
+      </div>
+
+      <button type="submit" class="btn" id="verify-btn">
+        Verify & Connect
+      </button>
+
+      <div class="resend-link">
+        <button type="button" id="resend-btn" disabled>
+          Resend OTP in <span id="resend-timer">60</span>s
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <script src="/js/verify.js"></script>
+</body>
+</html>
