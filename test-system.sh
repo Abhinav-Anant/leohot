@@ -1,9 +1,9 @@
 #!/bin/bash
 
-# MikroTik Hotspot System - Quick Test Script
+# LeoPrime Hotspot System - Quick Test Script
 
 echo "╔════════════════════════════════════════════════════════════╗"
-echo "║     MikroTik Hotspot OTP System - Testing Suite          ║"
+echo "║     LeoPrime Hotspot OTP System - Testing Suite          ║"
 echo "╚════════════════════════════════════════════════════════════╝"
 echo ""
 
@@ -159,7 +159,7 @@ if [ $FAILED -eq 0 ]; then
     echo "  2. Open captive portal: http://localhost:3000"
     echo "  3. Open API docs: http://localhost:3000/api-docs"
     echo "  4. Test with real mobile number to receive SMS"
-    echo "  5. Configure MikroTik (see MIKROTIK_SETUP_GUIDE.md)"
+    echo "  5. Configure LeoPrime (see LEOPRIME_SETUP_GUIDE.md)"
 else
     echo -e "${RED}⚠️  Some tests failed. Check the errors above.${NC}"
     echo ""

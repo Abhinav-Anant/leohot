@@ -1,14 +1,14 @@
-# MikroTik Hotspot Service - OTP Authentication System
+# LeoPrime Hotspot Service - OTP Authentication System
 
 ## Overview
 
-A complete production-ready NodeJS backend service for MikroTik RouterOS v7 hotspots with OTP-based authentication via SMS. This system integrates with MikroTik UserManager as a RADIUS server and provides a modern captive portal experience.
+A complete production-ready NodeJS backend service for LeoPrime RouterOS v7 hotspots with OTP-based authentication via SMS. This system integrates with LeoPrime UserManager as a RADIUS server and provides a modern captive portal experience.
 
 ## Features
 
 ✨ **Core Features:**
 - 📱 OTP-based authentication via Fast2SMS
-- 🔐 MikroTik UserManager integration via REST API
+- 🔐 LeoPrime UserManager integration via REST API
 - 🌐 Mobile-friendly captive portal
 - 📊 User session management and tracking
 - 📝 NAT logging and accounting data storage
@@ -21,7 +21,7 @@ A complete production-ready NodeJS backend service for MikroTik RouterOS v7 hots
 - **Framework:** NestJS (TypeScript)
 - **Database:** PostgreSQL with Prisma ORM
 - **SMS Gateway:** Fast2SMS
-- **RADIUS:** MikroTik UserManager
+- **RADIUS:** LeoPrime UserManager
 - **API Documentation:** Swagger/OpenAPI
 
 ## Quick Start
@@ -30,14 +30,14 @@ A complete production-ready NodeJS backend service for MikroTik RouterOS v7 hots
 
 - Node.js 18+
 - PostgreSQL database
-- MikroTik Router running RouterOS v7.x
+- LeoPrime Router running RouterOS v7.x
 - Fast2SMS API account
 
 ### Installation
 
 1. **Clone the repository:**
    ```bash
-   cd /home/ubuntu/mikrotik_hotspot_service/nodejs_space
+   cd /home/ubuntu/leoprime_hotspot_service/nodejs_space
    ```
 
 2. **Install dependencies:**
@@ -72,15 +72,15 @@ A complete production-ready NodeJS backend service for MikroTik RouterOS v7 hots
 
 ```env
 # Database
-DATABASE_URL="postgresql://user:password@localhost:5432/mikrotik_hotspot"
+DATABASE_URL="postgresql://user:password@localhost:5432/leoprime_hotspot"
 
 # Fast2SMS API
 FAST2SMS_API_KEY="your_fast2sms_api_key_here"
 
-# MikroTik Configuration
+# LeoPrime Configuration
 MIKROTIK_API_URL="https://192.168.88.1/rest"
 MIKROTIK_USERNAME="api_user"
-MIKROTIK_PASSWORD="your_mikrotik_password"
+MIKROTIK_PASSWORD="your_leoprime_password"
 
 # Session Configuration
 SESSION_DURATION_HOURS=24
@@ -112,11 +112,11 @@ PORT=3000
 
 ### Webhook Endpoints
 
-- **POST /api/webhook/mikrotik** - Receive RADIUS accounting data
+- **POST /api/webhook/leoprime** - Receive RADIUS accounting data
 
-## MikroTik Setup
+## LeoPrime Setup
 
-For complete MikroTik RouterOS v7 configuration instructions, see:
+For complete LeoPrime RouterOS v7 configuration instructions, see:
 **[MIKROTIK_SETUP_GUIDE.md](./MIKROTIK_SETUP_GUIDE.md)**
 
 Key setup steps:
@@ -143,7 +143,7 @@ Key setup steps:
 2. **Landing page** → User enters name and mobile number
 3. **OTP sent** → 6-digit code sent via Fast2SMS
 4. **Verification page** → User enters OTP
-5. **Backend validates** → Creates user in MikroTik UserManager
+5. **Backend validates** → Creates user in LeoPrime UserManager
 6. **Success page** → User granted internet access for 24 hours
 
 ## Security Features
@@ -152,7 +152,7 @@ Key setup steps:
 - ✅ Rate limiting (max 3 OTP requests per hour)
 - ✅ OTP expiry (5 minutes)
 - ✅ Mobile number validation (Indian format)
-- ✅ HTTPS for MikroTik API communication
+- ✅ HTTPS for LeoPrime API communication
 - ✅ CORS protection
 
 ## Production Deployment
@@ -174,7 +174,7 @@ yarn start:prod
 - Set `NODE_ENV=production`
 - Use strong database passwords
 - Configure proper RADIUS secrets
-- Enable HTTPS on MikroTik
+- Enable HTTPS on LeoPrime
 - Set up firewall rules
 
 ## Monitoring & Logs
@@ -204,7 +204,7 @@ yarn prisma studio
 - Verify mobile number format (10 digits, Indian)
 - Check SMS gateway logs
 
-**2. MikroTik API errors:**
+**2. LeoPrime API errors:**
 - Verify REST API is enabled on router
 - Check username/password credentials
 - Ensure UserManager package is installed
@@ -216,7 +216,7 @@ yarn prisma studio
 - Check hotspot walled garden includes backend URL
 
 **4. Accounting data not received:**
-- Verify webhook script is scheduled on MikroTik
+- Verify webhook script is scheduled on LeoPrime
 - Check firewall allows outbound HTTPS
 - Test webhook endpoint manually
 
@@ -254,13 +254,13 @@ src/
 │   ├── admin.controller.ts
 │   ├── admin.service.ts
 │   └── admin.module.ts
-├── webhook/          # MikroTik webhook handler
+├── webhook/          # LeoPrime webhook handler
 │   ├── dto/
 │   ├── webhook.controller.ts
 │   ├── webhook.service.ts
 │   └── webhook.module.ts
-├── mikrotik/         # MikroTik API client
-│   └── mikrotik.service.ts
+├── leoprime/         # LeoPrime API client
+│   └── leoprime.service.ts
 ├── sms/              # SMS service (Fast2SMS)
 │   └── sms.service.ts
 ├── database/         # Prisma service
@@ -323,7 +323,7 @@ MIT License - feel free to use this for personal or commercial projects.
 
 ## Support
 
-- **MikroTik Documentation:** https://help.mikrotik.com/
+- **LeoPrime Documentation:** https://help.leoprime.com/
 - **Fast2SMS Docs:** https://www.fast2sms.com/docs
 - **NestJS Docs:** https://docs.nestjs.com/
 - **Prisma Docs:** https://www.prisma.io/docs
@@ -332,7 +332,7 @@ MIT License - feel free to use this for personal or commercial projects.
 
 Built with ❤️ using:
 - NestJS Framework
-- MikroTik RouterOS
+- LeoPrime RouterOS
 - Fast2SMS API
 - Prisma ORM
 - PostgreSQL

@@ -1,11 +1,11 @@
-# Testing Guide - MikroTik Hotspot OTP System
+# Testing Guide - LeoPrime Hotspot OTP System
 
 ## 🧪 Testing Approach
 
 There are **3 levels of testing**:
-1. **Local API Testing** (without MikroTik) - Test backend APIs directly
-2. **Captive Portal Testing** (without MikroTik) - Test user interface flow
-3. **End-to-End Testing** (with MikroTik) - Test complete integration
+1. **Local API Testing** (without LeoPrime) - Test backend APIs directly
+2. **Captive Portal Testing** (without LeoPrime) - Test user interface flow
+3. **End-to-End Testing** (with LeoPrime) - Test complete integration
 
 ---
 
@@ -68,7 +68,7 @@ curl -X POST http://localhost:3000/api/auth/request-otp \
 ### Step 3: Check OTP in Database
 
 ```bash
-cd /home/ubuntu/mikrotik_hotspot_service/nodejs_space
+cd /home/ubuntu/leoprime_hotspot_service/nodejs_space
 npx prisma studio
 ```
 
@@ -208,19 +208,19 @@ The success page should show:
 
 ---
 
-## ✅ Level 3: End-to-End Testing with MikroTik
+## ✅ Level 3: End-to-End Testing with LeoPrime
 
 ### Prerequisites
-- MikroTik router configured (see MIKROTIK_SETUP_GUIDE.md)
+- LeoPrime router configured (see MIKROTIK_SETUP_GUIDE.md)
 - Service **deployed to production** (not localhost)
-- MikroTik API credentials configured
+- LeoPrime API credentials configured
 - RADIUS server configured
 - Hotspot enabled
 
 ### Step 1: Connect to Hotspot WiFi
 
 1. On your phone/laptop, go to WiFi settings
-2. Connect to your MikroTik hotspot SSID
+2. Connect to your LeoPrime hotspot SSID
 3. Open any website (e.g., http://google.com)
 
 **What should happen:**
@@ -239,9 +239,9 @@ The success page should show:
 - **Internet access is granted**
 - You can browse normally
 
-### Step 3: Verify in MikroTik
+### Step 3: Verify in LeoPrime
 
-SSH into your MikroTik router:
+SSH into your LeoPrime router:
 
 ```bash
 ssh admin@YOUR_ROUTER_IP
@@ -288,7 +288,7 @@ Wait 24 hours (or change `SESSION_DURATION_HOURS` to 1 minute for testing):
 ### Update Fast2SMS API Key
 
 ```bash
-cd /home/ubuntu/mikrotik_hotspot_service/nodejs_space
+cd /home/ubuntu/leoprime_hotspot_service/nodejs_space
 nano .env
 ```
 
@@ -303,7 +303,7 @@ Ctrl+C  # Stop current server
 yarn start:dev  # Restart
 ```
 
-### Update MikroTik Credentials
+### Update LeoPrime Credentials
 
 ```env
 MIKROTIK_API_URL=https://192.168.88.1/rest
@@ -323,8 +323,8 @@ MIKROTIK_PASSWORD=your_password
 **Cause**: OTP expired (5 minutes) or wrong code  
 **Solution**: Request new OTP
 
-### Issue: "Failed to create user in MikroTik"
-**Cause**: MikroTik API not reachable or wrong credentials  
+### Issue: "Failed to create user in LeoPrime"
+**Cause**: LeoPrime API not reachable or wrong credentials  
 **Solution**: Check MIKROTIK_API_URL and credentials
 
 ### Issue: Rate limit error
@@ -336,7 +336,7 @@ MIKROTIK_PASSWORD=your_password
 **Solution**: Check if service is running on port 3000
 
 ### Issue: No internet after OTP verification
-**Cause**: MikroTik RADIUS not configured correctly  
+**Cause**: LeoPrime RADIUS not configured correctly  
 **Solution**: Check RADIUS server settings and profile
 
 ---
@@ -346,7 +346,7 @@ MIKROTIK_PASSWORD=your_password
 Run all tests at once:
 
 ```bash
-cd /home/ubuntu/mikrotik_hotspot_service
+cd /home/ubuntu/leoprime_hotspot_service
 
 # Test 1: Health check
 echo "=== Test 1: Health Check ==="
@@ -379,11 +379,11 @@ echo "\n✅ Tests completed!"
 - [ ] Captive portal loads in browser
 - [ ] OTP input fields work correctly
 - [ ] Success page shows session details
-- [ ] MikroTik integration works (requires router setup)
+- [ ] LeoPrime integration works (requires router setup)
 - [ ] Internet access granted after OTP
 - [ ] NAT logs received via webhook
 - [ ] Session expires after configured duration
 
 ---
 
-**Start with Level 1 (API Testing) to verify the backend works correctly, then move to Level 2 (Captive Portal), and finally Level 3 (Full Integration with MikroTik).**
+**Start with Level 1 (API Testing) to verify the backend works correctly, then move to Level 2 (Captive Portal), and finally Level 3 (Full Integration with LeoPrime).**

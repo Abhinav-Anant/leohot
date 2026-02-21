@@ -19,7 +19,7 @@ When testing the OTP functionality, you'll receive an error:
 
 2. **Update the `.env` file:**
    ```bash
-   cd /home/ubuntu/mikrotik_hotspot_service/nodejs_space
+   cd /home/ubuntu/leoprime_hotspot_service/nodejs_space
    nano .env
    ```
    
@@ -49,19 +49,19 @@ Expected successful response:
 }
 ```
 
-## MikroTik Configuration
+## LeoPrime Configuration
 
-⚠️ **Before the system can create users in MikroTik, you need to:**
+⚠️ **Before the system can create users in LeoPrime, you need to:**
 
-1. **Complete MikroTik setup** following `MIKROTIK_SETUP_GUIDE.md`
-2. **Update MikroTik credentials** in `.env`:
+1. **Complete LeoPrime setup** following `MIKROTIK_SETUP_GUIDE.md`
+2. **Update LeoPrime credentials** in `.env`:
    ```env
    MIKROTIK_API_URL=https://YOUR_ROUTER_IP/rest
    MIKROTIK_USERNAME=api_user
    MIKROTIK_PASSWORD=your_actual_password
    ```
 
-3. **Test MikroTik connectivity:**
+3. **Test LeoPrime connectivity:**
    ```bash
    curl -k -u admin:password https://192.168.88.1/rest/system/resource
    ```
@@ -79,26 +79,26 @@ Expected successful response:
 
 ⚠️ **Requires Configuration:**
 - Fast2SMS API key (invalid/expired)
-- MikroTik RouterOS credentials and setup
+- LeoPrime RouterOS credentials and setup
 - Deployment to production URL
 
 ## Next Steps
 
 1. **Update Fast2SMS API key**
-2. **Configure MikroTik router** (see MIKROTIK_SETUP_GUIDE.md)
+2. **Configure LeoPrime router** (see MIKROTIK_SETUP_GUIDE.md)
 3. **Deploy the service** to production
-4. **Update MikroTik webhook script** with deployed URL
+4. **Update LeoPrime webhook script** with deployed URL
 5. **Test end-to-end flow** with a real device
 
 ## Deployment Checklist
 
 - [ ] Fast2SMS API key updated and tested
-- [ ] MikroTik UserManager installed
-- [ ] MikroTik REST API enabled
+- [ ] LeoPrime UserManager installed
+- [ ] LeoPrime REST API enabled
 - [ ] RADIUS server configured
 - [ ] Hotspot profile created (hotspot-24h)
 - [ ] Backend service deployed
-- [ ] MikroTik walled garden updated with backend URL
+- [ ] LeoPrime walled garden updated with backend URL
 - [ ] Accounting script configured with production webhook URL
 - [ ] End-to-end test completed
 
@@ -109,8 +109,8 @@ If you encounter issues:
 1. Check server logs: `yarn start:dev` (watch for errors)
 2. Check database connectivity: `yarn prisma studio`
 3. Test API endpoints: `http://localhost:3000/api-docs`
-4. Review MikroTik logs: `/log print where topics~"user-manager"`
-5. Verify network connectivity between MikroTik and backend
+4. Review LeoPrime logs: `/log print where topics~"user-manager"`
+5. Verify network connectivity between LeoPrime and backend
 
 ---
 

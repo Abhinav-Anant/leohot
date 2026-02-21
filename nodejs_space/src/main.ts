@@ -37,17 +37,17 @@ async function bootstrap() {
   });
 
   const config = new DocumentBuilder()
-    .setTitle('MikroTik Hotspot API')
-    .setDescription('OTP-based WiFi authentication system for MikroTik hotspots with RADIUS integration')
+    .setTitle('LeoPrime Hotspot API')
+    .setDescription('OTP-based WiFi authentication system for LeoPrime hotspots with RADIUS integration')
     .setVersion('1.0')
     .addTag('Authentication', 'User authentication and OTP verification endpoints')
     .addTag('Admin', 'Administrative endpoints for user and log management')
-    .addTag('Webhook', 'Webhook endpoints for MikroTik RADIUS accounting')
+    .addTag('Webhook', 'Webhook endpoints for LeoPrime RADIUS accounting')
     .build();
 
   const document = SwaggerModule.createDocument(app, config);
   SwaggerModule.setup(swaggerPath, app, document, {
-    customSiteTitle: 'MikroTik Hotspot API',
+    customSiteTitle: 'LeoPrime Hotspot API',
     customCss: `
       .swagger-ui .topbar { display: none; }
       .swagger-ui .info .title { color: #667eea; }

@@ -8,7 +8,7 @@
 
 📦 PROJECT LOCATION
 ─────────────────────────────────────────────────────────────────────────────
-/home/ubuntu/mikrotik_hotspot_service/
+/home/ubuntu/leoprime_hotspot_service/
 
 🌐 TEMPORARY PREVIEW URL
 ─────────────────────────────────────────────────────────────────────────────
@@ -24,7 +24,7 @@ https://1055a7aeb7.na103.preview.abacusai.app/api-docs
 ─────────────────────────────────────────────────────────────────────────────
 ✅ Complete NestJS backend with TypeScript
 ✅ OTP authentication via Fast2SMS
-✅ MikroTik UserManager REST API integration
+✅ LeoPrime UserManager REST API integration
 ✅ RADIUS user creation and session management
 ✅ Mobile-friendly captive portal (HTML/CSS/JS)
 ✅ PostgreSQL database with Prisma ORM
@@ -33,7 +33,7 @@ https://1055a7aeb7.na103.preview.abacusai.app/api-docs
 ✅ Admin endpoints for users and logs
 ✅ Session tracking and statistics
 ✅ Swagger API documentation
-✅ Complete MikroTik setup guide
+✅ Complete LeoPrime setup guide
 
 📋 API ENDPOINTS
 ─────────────────────────────────────────────────────────────────────────────
@@ -48,7 +48,7 @@ Admin:
   GET    /api/admin/stats         - Get system statistics
 
 Webhook:
-  POST   /api/webhook/mikrotik    - Receive RADIUS accounting data
+  POST   /api/webhook/leoprime    - Receive RADIUS accounting data
 
 Captive Portal:
   /                                - Landing page (login)
@@ -69,12 +69,12 @@ Captive Portal:
 ⚠️  BEFORE DEPLOYING, UPDATE THESE SETTINGS:
 
 1. Fast2SMS API Key (REQUIRED)
-   File: /home/ubuntu/mikrotik_hotspot_service/nodejs_space/.env
+   File: /home/ubuntu/leoprime_hotspot_service/nodejs_space/.env
    Variable: FAST2SMS_API_KEY
    Current: INVALID - Get valid key from https://www.fast2sms.com/
 
-2. MikroTik Credentials (REQUIRED)
-   File: /home/ubuntu/mikrotik_hotspot_service/nodejs_space/.env
+2. LeoPrime Credentials (REQUIRED)
+   File: /home/ubuntu/leoprime_hotspot_service/nodejs_space/.env
    Variables:
      - MIKROTIK_API_URL=https://YOUR_ROUTER_IP/rest
      - MIKROTIK_USERNAME=api_user
@@ -85,25 +85,25 @@ Captive Portal:
      - SESSION_DURATION_HOURS=24 (default)
      - OTP_EXPIRY_MINUTES=5 (default)
      - OTP_MAX_ATTEMPTS_PER_HOUR=3 (default)
-     - RADIUS_PROFILE_NAME=hotspot-24h (must match MikroTik)
+     - RADIUS_PROFILE_NAME=hotspot-24h (must match LeoPrime)
 
 📖 DOCUMENTATION FILES
 ─────────────────────────────────────────────────────────────────────────────
 📄 README.md                  - Complete project documentation
 📄 QUICK_START.md             - Quick start guide
-📄 MIKROTIK_SETUP_GUIDE.md    - Detailed MikroTik RouterOS v7 setup
+📄 MIKROTIK_SETUP_GUIDE.md    - Detailed LeoPrime RouterOS v7 setup
 📄 IMPORTANT_NOTES.md         - Configuration requirements
 📄 .env.example               - Environment variables template
 
 🚀 DEPLOYMENT STEPS
 ─────────────────────────────────────────────────────────────────────────────
 1. Update Fast2SMS API key in .env
-2. Configure MikroTik credentials in .env
+2. Configure LeoPrime credentials in .env
 3. Click "Deploy" button in UI
 4. Note your production URL
 5. Follow MIKROTIK_SETUP_GUIDE.md to configure router
-6. Update MikroTik walled garden with production URL
-7. Update MikroTik accounting script with production webhook URL
+6. Update LeoPrime walled garden with production URL
+7. Update LeoPrime accounting script with production webhook URL
 8. Test with a real device
 
 🔧 MIKROTIK SETUP CHECKLIST
@@ -124,7 +124,7 @@ Captive Portal:
 🧪 TESTING LOCALLY
 ─────────────────────────────────────────────────────────────────────────────
 Start server:
-  cd /home/ubuntu/mikrotik_hotspot_service/nodejs_space
+  cd /home/ubuntu/leoprime_hotspot_service/nodejs_space
   yarn start:dev
 
 Access services:
@@ -143,7 +143,7 @@ Test OTP:
 ✅ Rate limiting (max 3 OTP/hour per mobile)
 ✅ OTP expiry (5 minutes)
 ✅ Mobile number validation (Indian format: 10 digits)
-✅ HTTPS for MikroTik API communication
+✅ HTTPS for LeoPrime API communication
 ✅ CORS protection enabled
 ✅ Secure password handling
 ✅ Session timeout enforcement
@@ -169,7 +169,7 @@ Test OTP:
 5. OTP sent via Fast2SMS
 6. User enters OTP on verification page
 7. Backend verifies OTP
-8. Backend creates user in MikroTik UserManager
+8. Backend creates user in LeoPrime UserManager
 9. Backend creates session record
 10. User redirected to success page
 11. Internet access granted for 24 hours
@@ -193,31 +193,31 @@ Test OTP:
     → Get new key from https://www.fast2sms.com/
     → Update in .env file
 
-⚠️  MikroTik credentials not configured
+⚠️  LeoPrime credentials not configured
     → Update MIKROTIK_* variables in .env
-    → Complete MikroTik setup (see MIKROTIK_SETUP_GUIDE.md)
+    → Complete LeoPrime setup (see MIKROTIK_SETUP_GUIDE.md)
 
 🆘 TROUBLESHOOTING
 ─────────────────────────────────────────────────────────────────────────────
 Problem: OTP not sending
 Solution: Update Fast2SMS API key in .env
 
-Problem: MikroTik connection failed
+Problem: LeoPrime connection failed
 Solution: Verify credentials and REST API enabled on router
 
 Problem: User creation failed
 Solution: Check profile 'hotspot-24h' exists in UserManager
 
 Problem: Accounting data not received
-Solution: Verify webhook script and scheduler on MikroTik
+Solution: Verify webhook script and scheduler on LeoPrime
 
 Problem: Hotspot not redirecting
-Solution: Check DNS settings and walled garden on MikroTik
+Solution: Check DNS settings and walled garden on LeoPrime
 
 📞 SUPPORT RESOURCES
 ─────────────────────────────────────────────────────────────────────────────
-MikroTik Documentation: https://help.mikrotik.com/
-MikroTik Forum: https://forum.mikrotik.com/
+LeoPrime Documentation: https://help.leoprime.com/
+LeoPrime Forum: https://forum.leoprime.com/
 Fast2SMS Docs: https://www.fast2sms.com/docs
 NestJS Docs: https://docs.nestjs.com/
 Prisma Docs: https://www.prisma.io/docs
@@ -226,10 +226,10 @@ Prisma Docs: https://www.prisma.io/docs
 ─────────────────────────────────────────────────────────────────────────────
 1. ✅ Review this summary
 2. ⚠️  Update Fast2SMS API key
-3. ⚠️  Configure MikroTik credentials
+3. ⚠️  Configure LeoPrime credentials
 4. 📖 Read MIKROTIK_SETUP_GUIDE.md
 5. 🚀 Deploy via UI
-6. 🔧 Configure MikroTik router
+6. 🔧 Configure LeoPrime router
 7. 🧪 Test end-to-end flow
 8. ✅ Production ready!
 
@@ -237,7 +237,7 @@ Prisma Docs: https://www.prisma.io/docs
 ║                                                                           ║
 ║                    🎉 SERVICE BUILD COMPLETE! 🎉                          ║
 ║                                                                           ║
-║         Your MikroTik hotspot OTP system is ready to deploy!              ║
+║         Your LeoPrime hotspot OTP system is ready to deploy!              ║
 ║                                                                           ║
 ╚═══════════════════════════════════════════════════════════════════════════╝
 

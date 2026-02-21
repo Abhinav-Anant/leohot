@@ -10,17 +10,17 @@ export class WebhookController {
 
   constructor(private webhookService: WebhookService) {}
 
-  @Post('mikrotik')
+  @Post('leoprime')
   @HttpCode(HttpStatus.OK)
   @ApiOperation({
-    summary: 'Receive RADIUS accounting data from MikroTik',
-    description: 'Webhook endpoint to receive and store NAT logs and session data from MikroTik',
+    summary: 'Receive RADIUS accounting data from LeoPrime',
+    description: 'Webhook endpoint to receive and store NAT logs and session data from LeoPrime',
   })
   @ApiResponse({
     status: 200,
     description: 'Accounting data received and stored',
   })
-  async handleMikrotikWebhook(@Body() dto: RadiusAccountingDto) {
+  async handleLeoprimeWebhook(@Body() dto: RadiusAccountingDto) {
     this.logger.log(`Received accounting data for user: ${dto.username}`);
     return this.webhookService.processAccountingData(dto);
   }

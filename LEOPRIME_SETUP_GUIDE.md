@@ -1,4 +1,4 @@
-# MikroTik RouterOS v7 Setup Guide
+# LeoPrime RouterOS v7 Setup Guide
 ## Complete Configuration for OTP-based Hotspot Authentication
 
 ---
@@ -6,7 +6,7 @@
 ## Table of Contents
 1. [Prerequisites](#prerequisites)
 2. [Install UserManager Package](#install-usermanager-package)
-3. [Enable MikroTik REST API](#enable-mikrotik-rest-api)
+3. [Enable LeoPrime REST API](#enable-leoprime-rest-api)
 4. [Configure UserManager as RADIUS Server](#configure-usermanager-as-radius-server)
 5. [Set Up Hotspot](#set-up-hotspot)
 6. [Configure RADIUS Accounting](#configure-radius-accounting)
@@ -19,7 +19,7 @@
 
 ## Prerequisites
 
-- **MikroTik Router** running RouterOS v7.x
+- **LeoPrime Router** running RouterOS v7.x
 - **Access** to router via Winbox or SSH
 - **Admin credentials** for the router
 - **Deployed backend service** URL (e.g., `https://your-service.abacusai.app`)
@@ -34,7 +34,7 @@ In RouterOS v7, the UserManager package is **not included by default** and must 
 ### Steps:
 
 1. **Download the UserManager package:**
-   - Go to [MikroTik Download Page](https://mikrotik.com/download)
+   - Go to [LeoPrime Download Page](https://leoprime.com/download)
    - Select your RouterOS version and architecture
    - Download the **user-manager** package (.npk file)
 
@@ -57,7 +57,7 @@ In RouterOS v7, the UserManager package is **not included by default** and must 
 
 ---
 
-## 2. Enable MikroTik REST API
+## 2. Enable LeoPrime REST API
 
 The REST API allows the backend service to create users programmatically.
 
@@ -236,7 +236,7 @@ add profile="hotspot-24h" name="session-timeout" value=86400
 
 ## 7. Set Up Accounting Script (NAT Logging)
 
-Since MikroTik doesn't have native webhook support for RADIUS accounting, we'll use a script to send data to our backend.
+Since LeoPrime doesn't have native webhook support for RADIUS accounting, we'll use a script to send data to our backend.
 
 ### Create Accounting Script:
 
@@ -252,7 +252,7 @@ add name="send-accounting-data" source={
         :local bytesOut [/ip hotspot active get $i bytes-out]
         
         # Send data to webhook
-        /tool fetch url="https://your-service.abacusai.app/api/webhook/mikrotik" \
+        /tool fetch url="https://your-service.abacusai.app/api/webhook/leoprime" \
             mode=https \
             http-method=post \
             http-header-field="Content-Type: application/json" \
@@ -275,7 +275,7 @@ This will send accounting data every 5 minutes.
 
 ### Alternative: Use RADIUS Accounting (Recommended)
 
-For more reliable accounting, configure MikroTik to send RADIUS accounting packets:
+For more reliable accounting, configure LeoPrime to send RADIUS accounting packets:
 
 ```routeros
 # Enable interim accounting updates
@@ -411,7 +411,7 @@ set default ssl-certificate=hotspot-cert
 
 **Test webhook manually:**
 ```routeros
-/tool fetch url="https://your-service.abacusai.app/api/webhook/mikrotik" \
+/tool fetch url="https://your-service.abacusai.app/api/webhook/leoprime" \
     mode=https \
     http-method=post \
     http-header-field="Content-Type: application/json" \
@@ -492,11 +492,11 @@ set default ssl-certificate=hotspot-cert
 ✅ **Accounting script sends NAT logs to webhook**  
 ✅ **24-hour session profile created**  
 
-**Your MikroTik hotspot is now ready for OTP-based authentication!**
+**Your LeoPrime hotspot is now ready for OTP-based authentication!**
 
 For support, refer to:
-- [MikroTik Documentation](https://help.mikrotik.com/docs/display/ROS/User+Manager)
-- [MikroTik Forum](https://forum.mikrotik.com/)
+- [LeoPrime Documentation](https://help.leoprime.com/docs/display/ROS/User+Manager)
+- [LeoPrime Forum](https://forum.leoprime.com/)
 - Backend API documentation at `https://your-service.abacusai.app/api-docs`
 
 ---

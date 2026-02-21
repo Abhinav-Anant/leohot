@@ -9,16 +9,16 @@ export class AppConfigService {
     return this.configService.get<string>('FAST2SMS_API_KEY') || '';
   }
 
-  get mikrotikApiUrl(): string {
-    return this.configService.get<string>('MIKROTIK_API_URL') || 'https://192.168.88.1/rest';
+  get leoprimeApiUrl(): string {
+    return this.configService.get<string>('LEOPRIME_API_URL') || 'https://192.168.88.1/rest';
   }
 
-  get mikrotikUsername(): string {
-    return this.configService.get<string>('MIKROTIK_USERNAME') || 'admin';
+  get leoprimeUsername(): string {
+    return this.configService.get<string>('LEOPRIME_USERNAME') || 'admin';
   }
 
-  get mikrotikPassword(): string {
-    return this.configService.get<string>('MIKROTIK_PASSWORD') || '';
+  get leoprimePassword(): string {
+    return this.configService.get<string>('LEOPRIME_PASSWORD') || '';
   }
 
   get sessionDurationHours(): number {

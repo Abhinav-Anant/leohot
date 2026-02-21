@@ -9,7 +9,7 @@ export class WebhookService {
   constructor(private prisma: PrismaService) {}
 
   /**
-   * Process RADIUS accounting data from MikroTik
+   * Process RADIUS accounting data from LeoPrime
    */
   async processAccountingData(dto: RadiusAccountingDto) {
     try {

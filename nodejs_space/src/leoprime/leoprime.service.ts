@@ -4,27 +4,27 @@ import { AppConfigService } from '../config/config.service';
 import * as https from 'https';
 
 @Injectable()
-export class MikrotikService {
-  private readonly logger = new Logger(MikrotikService.name);
+export class LeoprimeService {
+  private readonly logger = new Logger(LeoprimeService.name);
   private axiosInstance: AxiosInstance;
 
   constructor(private configService: AppConfigService) {
     // Create axios instance with basic auth and SSL verification disabled
     this.axiosInstance = axios.create({
-      baseURL: this.configService.mikrotikApiUrl,
+      baseURL: this.configService.leoprimeApiUrl,
       auth: {
-        username: this.configService.mikrotikUsername,
-        password: this.configService.mikrotikPassword,
+        username: this.configService.leoprimeUsername,
+        password: this.configService.leoprimePassword,
       },
       httpsAgent: new https.Agent({
-        rejectUnauthorized: false, // MikroTik often uses self-signed certificates
+        rejectUnauthorized: false, // LeoPrime often uses self-signed certificates
       }),
       timeout: 10000,
     });
   }
 
   /**
-   * Create a new user in MikroTik UserManager with profile
+   * Create a new user in LeoPrime UserManager with profile
    */
   async createUser(username: string, password: string, profileName?: string): Promise<any> {
     try {
@@ -51,20 +51,20 @@ export class MikrotikService {
       if (axios.isAxiosError(error)) {
         if (error.response?.status === 401) {
           throw new HttpException(
-            'MikroTik authentication failed. Check credentials.',
+            'LeoPrime authentication failed. Check credentials.',
             HttpStatus.UNAUTHORIZED
           );
         }
         if (error.response?.status === 404) {
           throw new HttpException(
-            'MikroTik UserManager endpoint not found. Ensure UserManager is installed.',
+            'LeoPrime UserManager endpoint not found. Ensure UserManager is installed.',
             HttpStatus.SERVICE_UNAVAILABLE
           );
         }
       }
       
       throw new HttpException(
-        'Failed to create user in MikroTik UserManager',
+        'Failed to create user in LeoPrime UserManager',
         HttpStatus.INTERNAL_SERVER_ERROR
       );
     }
@@ -110,15 +110,15 @@ export class MikrotikService {
   }
 
   /**
-   * Test connection to MikroTik API
+   * Test connection to LeoPrime API
    */
   async testConnection(): Promise<boolean> {
     try {
       await this.axiosInstance.get('/system/resource');
-      this.logger.log('MikroTik API connection successful');
+      this.logger.log('LeoPrime API connection successful');
       return true;
     } catch (error) {
-      this.logger.error(`MikroTik API connection failed: ${error.message}`);
+      this.logger.error(`LeoPrime API connection failed: ${error.message}`);
       return false;
     }
   }

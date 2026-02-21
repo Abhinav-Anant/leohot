@@ -1,7 +1,7 @@
 import { Injectable, Logger, HttpException, HttpStatus } from '@nestjs/common';
 import { PrismaService } from '../database/prisma.service';
 import { SmsService } from '../sms/sms.service';
-import { MikrotikService } from '../mikrotik/mikrotik.service';
+import { LeoprimeService } from '../leoprime/leoprime.service';
 import { AppConfigService } from '../config/config.service';
 import { RequestOtpDto } from './dto/request-otp.dto';
 import { VerifyOtpDto } from './dto/verify-otp.dto';
@@ -13,7 +13,7 @@ export class AuthService {
   constructor(
     private prisma: PrismaService,
     private smsService: SmsService,
-    private mikrotikService: MikrotikService,
+    private leoprimeService: LeoprimeService,
     private configService: AppConfigService,
   ) {}
 
@@ -217,18 +217,18 @@ export class AuthService {
       data: { last_login_at: new Date() },
     });
 
-    // Create user in MikroTik UserManager
+    // Create user in LeoPrime UserManager
     try {
       // Use mobile number as username and generate a simple password
       const username = cleanMobile;
       const password = this.generateOtp(); // Random password
 
-      await this.mikrotikService.createUser(username, password);
-      this.logger.log(`User ${username} created in MikroTik UserManager`);
+      await this.leoprimeService.createUser(username, password);
+      this.logger.log(`User ${username} created in LeoPrime UserManager`);
     } catch (error) {
-      this.logger.error(`Failed to create user in MikroTik: ${error.message}`);
-      // Don't fail the request if MikroTik is not configured
-      // This allows testing without MikroTik setup
+      this.logger.error(`Failed to create user in LeoPrime: ${error.message}`);
+      // Don't fail the request if LeoPrime is not configured
+      // This allows testing without LeoPrime setup
     }
 
     // Create session record

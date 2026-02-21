@@ -1,4 +1,4 @@
-// Prisma schema for MikroTik Hotspot Service
+// Prisma schema for LeoPrime Hotspot Service
 
 generator client {
   provider = "prisma-client-js"

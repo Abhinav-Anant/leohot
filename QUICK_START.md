@@ -1,8 +1,8 @@
-# Quick Start Guide - MikroTik Hotspot Service
+# Quick Start Guide - LeoPrime Hotspot Service
 
 ## 🚀 Service is Ready!
 
-Your complete MikroTik hotspot OTP authentication system is built and ready to deploy.
+Your complete LeoPrime hotspot OTP authentication system is built and ready to deploy.
 
 ---
 
@@ -10,7 +10,7 @@ Your complete MikroTik hotspot OTP authentication system is built and ready to d
 
 ### Backend API
 - ✅ OTP authentication via Fast2SMS
-- ✅ MikroTik UserManager integration
+- ✅ LeoPrime UserManager integration
 - ✅ User session management
 - ✅ NAT logging and accounting
 - ✅ Admin dashboard endpoints
@@ -38,7 +38,7 @@ Your complete MikroTik hotspot OTP authentication system is built and ready to d
 ⚠️ **IMPORTANT:** The current API key is invalid.
 
 ```bash
-cd /home/ubuntu/mikrotik_hotspot_service/nodejs_space
+cd /home/ubuntu/leoprime_hotspot_service/nodejs_space
 nano .env
 ```
 
@@ -49,7 +49,7 @@ FAST2SMS_API_KEY=YOUR_VALID_API_KEY
 
 Get a valid key from: https://www.fast2sms.com/
 
-### 2. Configure MikroTik Credentials
+### 2. Configure LeoPrime Credentials
 
 ```env
 MIKROTIK_API_URL=https://YOUR_ROUTER_IP/rest
@@ -63,7 +63,7 @@ MIKROTIK_PASSWORD=your_secure_password
 SESSION_DURATION_HOURS=24          # Default: 24 hours
 OTP_EXPIRY_MINUTES=5               # Default: 5 minutes
 OTP_MAX_ATTEMPTS_PER_HOUR=3        # Default: 3 attempts
-RADIUS_PROFILE_NAME=hotspot-24h    # Must match MikroTik profile
+RADIUS_PROFILE_NAME=hotspot-24h    # Must match LeoPrime profile
 ```
 
 ---
@@ -72,7 +72,7 @@ RADIUS_PROFILE_NAME=hotspot-24h    # Must match MikroTik profile
 
 ### Start the server:
 ```bash
-cd /home/ubuntu/mikrotik_hotspot_service/nodejs_space
+cd /home/ubuntu/leoprime_hotspot_service/nodejs_space
 yarn start:dev
 ```
 
@@ -101,13 +101,13 @@ curl -X POST http://localhost:3000/api/auth/request-otp \
 Follow your hosting provider's deployment guide.
 
 ### After Deployment:
-✅ Update MikroTik walled garden with your deployment URL  
-✅ Update MikroTik accounting script with production webhook URL  
+✅ Update LeoPrime walled garden with your deployment URL  
+✅ Update LeoPrime accounting script with production webhook URL  
 ✅ Test the complete flow with a real device
 
 ---
 
-## 🔧 MikroTik Setup
+## 🔧 LeoPrime Setup
 
 **Complete guide:** See `MIKROTIK_SETUP_GUIDE.md`
 
@@ -163,7 +163,7 @@ Follow your hosting provider's deployment guide.
            :local user [/ip hotspot active get $i user]
            :local ip [/ip hotspot active get $i address]
            :local mac [/ip hotspot active get $i mac-address]
-           /tool fetch url="https://your-service.abacusai.app/api/webhook/mikrotik" \
+           /tool fetch url="https://your-service.abacusai.app/api/webhook/leoprime" \
                mode=https http-method=post \
                http-header-field="Content-Type: application/json" \
                http-data="{\"username\":\"$user\",\"sourceIp\":\"$ip\",\"macAddress\":\"$mac\"}" \
@@ -229,9 +229,9 @@ GET /api/admin/stats
 
 ### Webhook
 
-**MikroTik Accounting**
+**LeoPrime Accounting**
 ```bash
-POST /api/webhook/mikrotik
+POST /api/webhook/leoprime
 Content-Type: application/json
 
 {
@@ -302,7 +302,7 @@ Content-Type: application/json
 **Cause:** Invalid Fast2SMS API key  
 **Solution:** Update API key in `.env` and restart server
 
-### Issue: MikroTik connection failed
+### Issue: LeoPrime connection failed
 **Cause:** Wrong credentials or API not enabled  
 **Solution:** 
 - Verify credentials in `.env`
@@ -328,7 +328,7 @@ Content-Type: application/json
 
 ## 📝 Important Files
 
-- **MIKROTIK_SETUP_GUIDE.md** - Complete MikroTik configuration
+- **MIKROTIK_SETUP_GUIDE.md** - Complete LeoPrime configuration
 - **README.md** - Full project documentation
 - **IMPORTANT_NOTES.md** - Configuration requirements
 - **.env** - Environment variables (update before deployment)
@@ -341,14 +341,14 @@ Content-Type: application/json
 ✅ Input validation enabled  
 ✅ Rate limiting active (3 OTP/hour per mobile)  
 ✅ OTP expiry (5 minutes)  
-✅ HTTPS for MikroTik API  
+✅ HTTPS for LeoPrime API  
 ✅ CORS protection  
 ✅ Mobile number validation
 
 **Recommendations:**
 - Use strong RADIUS secrets (16+ characters)
 - Enable HTTPS on production deployment
-- Restrict MikroTik API access to backend IP only
+- Restrict LeoPrime API access to backend IP only
 - Regular database backups
 - Monitor rate limit violations
 
@@ -357,10 +357,10 @@ Content-Type: application/json
 ## ✅ Production Checklist
 
 - [ ] Fast2SMS API key updated and tested
-- [ ] MikroTik credentials configured
+- [ ] LeoPrime credentials configured
 - [ ] Service deployed to production
 - [ ] UserManager package installed on router
-- [ ] REST API enabled on MikroTik
+- [ ] REST API enabled on LeoPrime
 - [ ] RADIUS server configured
 - [ ] Hotspot created with RADIUS authentication
 - [ ] Profile `hotspot-24h` created
@@ -375,11 +375,11 @@ Content-Type: application/json
 
 **Documentation:**
 - API Docs: `https://your-service.abacusai.app/api-docs`
-- MikroTik Docs: https://help.mikrotik.com/
+- LeoPrime Docs: https://help.leoprime.com/
 - Fast2SMS Docs: https://www.fast2sms.com/docs
 
 **Community:**
-- MikroTik Forum: https://forum.mikrotik.com/
+- LeoPrime Forum: https://forum.leoprime.com/
 - NestJS Discord: https://discord.gg/nestjs
 
 ---

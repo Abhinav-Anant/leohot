@@ -35,7 +35,7 @@ export class AuthController {
   @HttpCode(HttpStatus.OK)
   @ApiOperation({
     summary: 'Verify OTP and authorize user',
-    description: 'Verify the OTP code and create user session in MikroTik UserManager',
+    description: 'Verify the OTP code and create user session in LeoPrime UserManager',
   })
   @ApiResponse({
     status: 200,
